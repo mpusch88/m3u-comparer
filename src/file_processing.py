@@ -117,7 +117,7 @@ def process_input(input_path, recursive):
         with open(input_path, "r", encoding="utf-8") as f:
             lines = f.readlines()
 
-        return extract_files_with_metadata(lines)
+        return extract_files_with_metadata(lines, os.path.dirname(input_path))
 
     elif os.path.isdir(input_path):
         audio_files = []
@@ -164,7 +164,7 @@ def process_input(input_path, recursive):
         sys.exit(1)
 
 
-def extract_files_with_metadata(lines):
+def extract_files_with_metadata(lines, base_dir=""):
     files_with_metadata = []
 
     for line in lines:
@@ -173,10 +173,9 @@ def extract_files_with_metadata(lines):
             line = urllib.parse.unquote(line)
             line = line.replace("file:///", "")
 
-            file_path = os.path.normpath(line).replace("\\", "/")
+            file_path = os.path.normpath(os.path.join(base_dir, line))
 
             if os.path.isfile(file_path):
-                file_path = file_path.replace("/", "\\")
                 metadata = extract_audio_metadata(file_path)
 
                 if metadata:
