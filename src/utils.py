@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 import glob
 import shutil
 import keyboard
@@ -18,8 +19,9 @@ def clear_file(file_path):
 
 
 def verify_error_file():
-    if not os.path.exists(errors_file_name):
-        os.mkdir(os.path.dirname(errors_file_name))
+    log = Path(errors_file_name)
+    log.parent.mkdir(parents=True, exist_ok=True)
+    log.touch(exist_ok=True)
 
 
 def error_count():
